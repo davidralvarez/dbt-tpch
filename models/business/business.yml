@@ -1,0 +1,53 @@
+models:
+
+  - name: dim_customer
+    description: "Dimension de clientes y su informacion geografica."
+    columns:
+      - name: CUSTOMER_KEY
+        description: "Identificador unico del cliente."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_product
+    description: "Dimension de productos."
+    columns:
+      - name: PRODUCT_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_supplier
+    description: "Dimension de proveedores y su informacion geografica."
+    columns:
+      - name: SUPPLIER_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Dimension calendario."
+    columns:
+      - name: DATE_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_order
+    description: "Dimension de pedidos."
+    columns:
+      - name: ORDER_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_sales
+    description: "Hechos comerciales a nivel de linea de pedido."
+    columns:
+      - name: ORDER_KEY
+        data_tests:
+          - not_null
+
+      - name: ORDER_LINE_NUMBER
+        data_tests:
+          - not_null
